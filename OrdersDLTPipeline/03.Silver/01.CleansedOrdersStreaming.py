@@ -1,19 +1,3 @@
-# -- CREATE OR REFRESH STREAMING TABLE ECOMMERCE.SILVER.ORDERS_CLEANSED
-# -- AS
-# -- SELECT
-# -- ord.CustomerID AS customer_id,
-# -- ord.InvoiceNo as invoice_no,
-# -- ord.StockCode as stock_code,
-# -- ord.Description AS description,
-# -- ord.Quantity AS quantity,
-# --   date_format(to_timestamp(ord.InvoiceDate, 'M/d/yyyy H:m'), 'dd-MM-yyyy') AS invoice_date_formatted,
-# --   date_format(to_timestamp(ord.InvoiceDate, 'M/d/yyyy H:m'), 'HH:mm:ss') AS invoice_time_formatted,
-# -- ord.UnitPrice AS unit_price,
-# -- ord.Country AS country,
-# -- current_timestamp() AS ingestion_timestamp
-# -- FROM STREAM(ECOMMERCE.BRONZE.ORDERS_RAW) ORD;
-
-
 from pyspark import pipelines as dp
 import pyspark.sql.functions as F
 from pyspark.sql.functions import lit, current_timestamp, to_timestamp, col
