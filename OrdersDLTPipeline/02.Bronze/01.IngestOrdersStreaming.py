@@ -26,6 +26,6 @@ def bronze_vehicle_crashes():
              .withColumn('INGESTION_LOAD_TIMESTAMP', F.current_timestamp())
              .withColumn('PIPELINE_NAME', F.lit(PIPELINE_NAME))
     )
-    for c in df.columns:
-        df = df.withColumnRenamed(c, c.replace(" ", "_"))
+    # for c in df.columns:
+    #     df = df.withColumnRenamed(c, c.replace(" ", "_"))
     return df
